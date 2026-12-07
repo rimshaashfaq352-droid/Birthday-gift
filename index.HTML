@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Saima ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg,#ff758c,#ffb6c1,#d8a1e8);
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.page {
+    display: none;
+    min-height: 85vh;
+    padding: 25px 15px;
+    justify-content: center;
+    align-items: center;
+}
+
+.page.active {
+    display: flex;
+    animation: fade 0.7s ease;
+}
+
+@keyframes fade {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+.card {
+    width: 100%;
+    max-width: 650px;
+    padding: 30px 20px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(12px);
+    border: 2px solid rgba(255,255,255,0.5);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1 {
+    font-size: clamp(30px,7vw,48px);
+    margin-bottom: 20px;
+    text-shadow: 2px 3px 8px #a52a5c;
+}
+
+h2 {
+    margin: 15px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin: 12px 0;
+}
+
+.emoji {
+    font-size: 70px;
+    margin-bottom: 15px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    50% {transform:translateY(-15px);}
+}
+
+.heart {
+    font-size: 35px;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    50% {transform:scale(1.3);}
+}
+
+button {
+    padding: 13px 24px;
+    margin: 10px 5px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #e74782;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #ffe0eb;
+}
+
+/* PHOTO GALLERY */
+
+.gallery {
+    max-width: 420px;
+    width: 100%;
+    height: 330px;
+    margin: 20px auto;
+    border: 4px solid white;
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.2);
+}
+
+.gallery img {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery img.show {
+    display: block;
+    animation: fade 0.6s ease;
+}
+
+#photoCounter {
+    font-size: 16px;
+}
+
+.navigation {
+    padding: 10px;
+}
+
+#pageCounter {
+    padding-bottom: 20px;
+}
+
+/* MOBILE FRIENDLY */
+
+@media(max-width:600px) {
+    .page {
+        min-height: 82vh;
+        padding: 15px;
+    }
+
+    .card {
+        padding: 25px 15px;
+    }
+
+    .gallery {
+        height: 270px;
+    }
+
+    p {
+        font-size: 16px;
+    }
+
+    button {
+        padding: 12px 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- PAGE 1 -->
+
+<section class="page active">
+<div class="card">
+<div class="emoji">🎂</div>
+<h1>Happy Birthday Saima meri jan!</h1>
+<h2>My Special Person ❤️</h2>
+<p>Welcome to your special birthday surprise!</p>
+<p>Today is all about you. 💗</p>
+<button onclick="celebrate()">Start Surprise 🎉</button>
+</div>
+</section>
+
+<!-- PAGE 2 -->
+
+<section class="page">
+<div class="card">
+<div class="emoji">🌹</div>
+<h1>pyari jan</h1>
+<p>Happy Birthday to a wonderful person!</p>
+<p>May your life always be filled with happiness, love, peace and success.</p>
+<p>Keep smiling always! ❤️</p>
+</div>
+</section>
+
+<!-- PAGE 3 -->
+
+<section class="page">
+<div class="card">
+<div class="emoji">🤲</div>
+<h1>My Special Prayer</h1>
+<p>May Allah bless you with a long, beautiful and successful life.</p>
+<p>May all your dreams come true and happiness always surround you.</p>
+<p>Stay blessed Saima! 💗</p>
+</div>
+</section>
+
+<!-- PAGE 4: PHOTOS 1-3 -->
+
+<section class="page">
+<div class="card">
+<h1>Beautiful Memories 📸</h1>
+<p>Every picture tells a beautiful story!</p>
+
+<div class="gallery">
+<img src="images/photo1.jpg" class="show" alt="Saima 1">
+<img src="images/photo2.jpg" alt="Saima 2">
+<img src="images/photo3.jpg" alt="Saima 3">
+</div>
+
+<button onclick="changePhoto(-1)">❮ Previous</button>
+<button onclick="changePhoto(1)">Next ❯</button>
+
+<p id="photoCounter">Photo 1 / 3</p>
+<p>Memories that deserve to be treasured forever. ❤️</p>
+</div>
+</section>
+
+<!-- PAGE 5 -->
+
+<section class="page">
+<div class="card">
+<div class="emoji">💝</div>
+<h1>For My Love</h1>
+<p>Saima my janu, you are a special part of my life.</p>
+<p>Your presence makes beautiful moments even more memorable.</p>
+<p>I hope your birthday is as wonderful as the happiness you bring. ❤️</p>
+<div class="heart">❤️</div>
+</div>
+</section>
+
+<!-- PAGE 6: PHOTOS 4-6 -->
+
+<section class="page">
+<div class="card">
+<h1>Our Photo Gallery 🌸</h1>
+<p>Six pictures, countless memories!</p>
+
+<div class="gallery">
+<img src="images/photo4.jpg" class="show" alt="Saima 4">
+<img src="images/photo5.jpg" alt="Saima 5">
+<img src="images/photo6.jpg" alt="Saima 6">
+</div>
+
+<button onclick="changePhoto(-1)">❮ Previous</button>
+<button onclick="changePhoto(1)">Next ❯</button>
+
+<p id="photoCounter2">Photo 1 / 3</p>
+<p>Every memory is precious. 💞</p>
+</div>
+</section>
+
+<!-- PAGE 7 -->
+
+<section class="page">
+<div class="card">
+<div class="emoji">✨</div>
+<h1>Keep Shining Sweetheart</h1>
+<p>Never stop dreaming, never stop believing and never stop smiling.</p>
+<p>May this new chapter bring wonderful opportunities and success.</p>
+</div>
+</section>
+
+<!-- PAGE 8 -->
+
+<section class="page">
+<div class="card">
+<div class="emoji">🦋</div>
+<h1>Beautiful Moments</h1>
+<p>Some people make ordinary days special.</p>
+<p>You are one of those beautiful blessings.</p>
+<p>May your life always be full of laughter and unforgettable memories.</p>
+</div>
+</section>
+
+<!-- PAGE 9 -->
+
+<section class="page">
+<div class="card">
+<div class="emoji">🎁</div>
+<h1>A Special Surprise!</h1>
+<p>My darling, this little website is made to celebrate your special day.</p>
+<p>May your heart always be happy and your smile never fade.</p>
+<h2>Lots of Love! 💗</h2>
+<button onclick="celebrate()">Celebrate 🎊</button>
+</div>
+</section>
+
+<!-- PAGE 10 -->
+
+<section class="page">
+<div class="card">
+<div class="emoji">🎂🎉🎂</div>
+<h1>Happy Birthday my comfort zone!</h1>
+<p>May your life be full of endless happiness, beautiful memories and countless blessings.</p>
+<h2>Stay Blessed Forever!</h2>
+<div class="heart">❤️❤️❤️</div>
+<p>Made with lots of love!</p>
+<button onclick="restartWebsite()">Replay Surprise 🔄</button>
+</div>
+</section>
+
+<!-- NAVIGATION -->
+
+<div class="navigation">
+<button id="prevBtn" onclick="changePage(-1)">← Previous</button>
+<button id="nextBtn" onclick="changePage(1)">Next →</button>
+</div>
+
+<div id="pageCounter">Page 1 / 10</div>
+
+<script>
+
+/* PAGE NAVIGATION */
+
+let currentPage = 0;
+
+const pages = document.querySelectorAll(".page");
+
+const nextBtn = document.getElementById("nextBtn");
+const prevBtn = document.getElementById("prevBtn");
+const counter = document.getElementById("pageCounter");
+
+function showPage() {
+
+    pages.forEach((page,index) => {
+        page.classList.toggle("active",index === currentPage);
+    });
+
+    counter.innerText = "Page " + (currentPage+1) + " / 10";
+
+    prevBtn.style.display = currentPage === 0 ? "none" : "inline-block";
+    nextBtn.style.display = currentPage === 9 ? "none" : "inline-block";
+
+    if(currentPage === 9) {
+        celebrate();
+    }
+}
+
+function changePage(direction) {
+
+    currentPage += direction;
+
+    if(currentPage < 0) currentPage = 0;
+    if(currentPage > 9) currentPage = 9;
+
+    showPage();
+}
+
+function restartWebsite() {
+    currentPage = 0;
+    showPage();
+    celebrate();
+}
+
+
+/* PHOTO GALLERY */
+
+let photoIndices = [0,0];
+
+const galleryPages = [
+    document.querySelectorAll(".page:nth-of-type(4) .gallery img"),
+    document.querySelectorAll(".page:nth-of-type(6) .gallery img")
+];
+
+function showPhoto(group) {
+
+    galleryPages[group].forEach((photo,index) => {
+        photo.classList.toggle(
+            "show",
+            index === photoIndices[group]
+        );
+    });
+
+    const counterId = group === 0 ? "photoCounter" : "photoCounter2";
+
+    document.getElementById(counterId).innerText =
+        "Photo " + (photoIndices[group]+1) + " / 3";
+}
+
+function changePhoto(direction) {
+
+    let group = currentPage === 3 ? 0 : 1;
+
+    photoIndices[group] =
+        (photoIndices[group] + direction + 3) % 3;
+
+    showPhoto(group);
+}
+
+
+/* CONFETTI ANIMATION */
+
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+let pieces = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize",resizeCanvas);
+resizeCanvas();
+
+function celebrate() {
+
+    pieces = [];
+
+    for(let i=0;i<160;i++) {
+
+        pieces.push({
+            x:Math.random()*canvas.width,
+            y:-Math.random()*canvas.height,
+            size:Math.random()*8+3,
+            speed:Math.random()*4+2,
+            color:["#ffeb3b","#ff4081","#00e5ff",
+                   "#ffffff","#b2ff59"][Math.floor(Math.random()*5)],
+            rotation:Math.random()*360
+        });
+    }
+}
+
+function animateConfetti() {
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    pieces.forEach(piece => {
+
+        ctx.save();
+
+        ctx.translate(piece.x,piece.y);
+        ctx.rotate(piece.rotation*Math.PI/180);
+
+        ctx.fillStyle = piece.color;
+
+        ctx.fillRect(
+            -piece.size/2,
+            -piece.size/2,
+            piece.size,
+            piece.size
+        );
+
+        ctx.restore();
+
+        piece.y += piece.speed;
+        piece.x += Math.sin(piece.y*0.02);
+        piece.rotation += 3;
+
+        if(piece.y > canvas.height) {
+            piece.y = -10;
+            piece.x = Math.random()*canvas.width;
+        }
+    });
+
+    requestAnimationFrame(animateConfetti);
+}
+
+
+/* START WEBSITE */
+
+showPage();
+celebrate();
+animateConfetti();
+
+</script>
+
+</body>
+</html>
